@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Racks & Rounds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #f5f5f5;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: #591313;
+      margin-right: 0.4rem;
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: #e6e6e6;
+      font-weight: 500;
+      transition: 0.3s;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .nav-list a:hover {
+      background: #591313;
+      color: black;
+      transform: translateY(-2px);
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      padding: 10px 0;
+      border-radius: 6px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: 0.3s ease;
+      min-width: 160px;
+      list-style: none;
+    }
+
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li {
+      padding: 10px 20px;
+      color: #e6e6e6;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .dropdown-menu li:hover {
+      background: #591313;
+      color: #000;
+    }
+
+    .floating-chat {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 320px;
+      height: 420px;
+      background: #0d0d0d;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #591313;
+      color: black;
+      padding: 12px 16px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: black;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    #inquire {
+      text-decoration: none;
+      color: white;
+
+    }
+
+    .incoming {
+      background: #1a1a1a;
+      align-self: flex-end;
+    }
+
+    .outgoing {
+      background: #591313;
+      color: black;
+      align-self: flex-start;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #333;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      background: black;
+      border: none;
+      color: white;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #591313;
+      border: none;
+      width: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .video-area {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+
+    .desc-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      font-size: 2.8rem;
+      letter-spacing: 0.25em;
+      color: #f5f5f5;
+      text-shadow: 0 4px 20px black;
+    }
+
+    .wep-name {
+      color: #591313;
+    }
+
+    .weapons-section {
+      padding: 8vw;
+      background: #111;
+    }
+
+    .weapons-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .weapons-header h2 {
+      letter-spacing: 0.3em;
+      color: #cfcfcf;
+      margin-bottom: 1rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .weapon-card {
+      background: linear-gradient(145deg, #0d0d0d, #050505);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: 0.3s ease;
+      padding-bottom: 1rem;
+    }
+
+    .weapon-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .weapon-image-wrap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.35s ease;
+    }
+
+    .weapon-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .weapon-tag {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 3px 10px;
+      top: 10px;
+      left: 10px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+    }
+
+    .weapon-body {
+      padding: 1rem;
+    }
+
+    .weapon-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .weapon-meta {
+      font-size: 0.8rem;
+      color: #bcbcbc;
+      margin-top: 4px;
+    }
+
+    .exp-glock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 8vw;
+      background: #0d0d0d;
+      gap: 2rem;
+    }
+
+    .exp-glock video {
+      width: 100%;
+      border-radius: 14px;
+    }
+
+    .div-text1 {
+      width: 50%;
+      font-size: 1.1rem;
+      line-height: 1.7rem;
+    }
+
+
+    .support-box {
+      padding: 5rem 10vw;
+      background: #111;
+      text-align: center;
+    }
+
+    .support-form {
+      width: 55%;
+      margin: auto;
+      background: #0d0d0d;
+      padding: 2rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1px solid #333;
+    }
+
+    .support-form input,
+    .support-form textarea {
+      background: black;
+      color: white;
+      padding: 12px;
+      border: 1px solid #444;
+      border-radius: 6px;
+    }
+
+    .support-form button {
+      background: #591313;
+      border: none;
+      color: black;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .support-form button:hover {
+      background: #3c1212;
+    }
+
+    .end {
+      background: #000;
+      padding-top: 3rem;
+    }
+
+    .logo2 {
+      text-align: center;
+      font-size: 3.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .divider {
+      width: 90%;
+      margin: 1rem auto;
+      border-top: 1px solid #d9d9d9;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: space-around;
+      padding: 1.5rem 0;
+      text-transform: uppercase;
+    }
+
+    .middle {
+      text-align: center;
+      line-height: 1.8;
+      padding: 2rem 0;
+    }
+
+    .buttons-row {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .btn-outline {
+      padding: 10px 24px;
+      border: 1px solid #591313;
+      background: transparent;
+      color: #591313;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: #591313;
+      color: black;
+    }
+
+    .bottom-bar {
+      border-top: 1px solid #333;
+      display: flex;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="logo"><span>RACKS</span>&ROUNDS</h1>
+      <ul class="nav-list">
+        <li><a href="#">Home</a></li>
+        <li class="dropdown"><a href="#">Guns</a>
+          <ul class="dropdown-menu">
+            <li>REVOLVERS</li>
+            <li>PISTOLS</li>
+            <li>SHOTGUNS</li>
+            <li>RIFLES</li>
+            <li>SNIPERS</li>
+          </ul>
+        </li>
+        <!-- <li><a href="#">Accessories</a></li> -->
+        <li class="dropdown">
+          <a href="#">Accessories</a>
+          <ul class="dropdown-menu">
+            <li>Belts</li>
+            <li>Holsters</li>
+            <li>Covers</li>
+            <li>Cases</li>
+            <li>Cleaning Kits</li>
+          </ul>
+        </li>
+
+        <li><a href="#support-section">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="floating-chat">
+    <div class="chat-header">
+      <span>Live Chat</span>
+      <button class="chat-close">−</button>
+    </div>
+
+    <div class="chat-body">
+      <div class="msg incoming">
+        Hi 👋 How can we help you?
+      </div>
+      <div class="msg outgoing">
+        I want info about Glock 19
+      </div>
+
+      <div class="msg incoming" id="inquire">
+        <a href="#support-section">Inquire</a>
+      </div>
+      <div class="msg incoming">
+        Fill this form for more information about Glock-19.
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input type="text" placeholder="Type your message..." />
+      <button>&#10148;</button>
+    </div>
+  </div>
+
+  <section class="scroll">
+    <div class="video-area">
+      <video autoplay loop muted playsinline id="bg-video">
+        <source src="Assets/GLOCK 19X 1080p.mp4" type="video/mp4">
+      </video>
+      <!-- <img src="https://wallpapers.com/images/featured/army-background-4rymc3g13rmuy918.jpg" alt="image" /> -->
+    </div>
+  </section>
+
+  <section>
+    <div class="desc-text">
+      <h1>FIND THE <span class="wep-name">WEAPON</span> FOR YOU</h1>
+    </div>
+  </section>
+
+
+  <section class="weapons-section">
+    <div class="weapons-header">
+      <h2>PLATFORMS BY DISCIPLINE</h2>
+      <p>
+        Explore precision‑built firearms tailored for concealed carry, competition, and field work, all under one roof.
+      </p>
+    </div>
+
+    <div class="cards-grid">
+
+      <article class="weapon-card">
+        <div class="weapon-image-wrap">
+          <span class="weapon-tag">PISTOLS</span>
+          <img src="Assets/glock.avif" alt="Modern tactical pistol">
+        </div>
+        <div class="weapon-body">
+          <h3 class="weapon-title">Glock-19</h3>
+          <div class="weapon-meta">COMPACT · 9*19MM · OPTIC READY</div>
+          <p class="weapon-desc">
+            The Glock 19 is a compact, reliable 9mm pistol known for its durability, simplicity, and everyday
+            versatility.
+          </p>
+          <div class="weapon-cta">
+            BROWSE PISTOLS
+            <span></span>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="weapon-card">
+        <div class="weapon-image-wrap">
+          <span class="weapon-tag">REVOLVERS</span>
+          <img src="d:\Project-2-CST\Assets\revolver (1).mp4" alt="Field over-under shotgun">
+        </div>
+        <div class="weapon-body">
+          <h3 class="weapon-title">Colt Python</h3>
+          <div class="weapon-meta">,357 Magnum · Double-Action · 6 rounds</div>
+          <p class="weapon-desc">
+            Refined revolver tuned for clean swings, smooth breaks, and long days on the range or in the blind.
+          </p>
+          <div class="weapon-cta">
+            VIEW REVOLVERS
+            <span></span>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="weapon-card">
+        <div class="weapon-image-wrap">
+          <span class="weapon-tag">RIFLES</span>
+          <img src="Assets/Gemini_Generated_Image_kxpfmmkxpfmmkxpf.png" alt="Precision bolt-action rifle">
+        </div>
+        <div class="weapon-body">
+          <h3 class="weapon-title">AK-47</h3>
+          <div class="weapon-meta">7.62*39mm · 600 rounds · Gas operated</div>
+          <p class="weapon-desc">
+            Long‑range platforms built around match‑grade barrels, crisp triggers, and rigid chassis systems.
+          </p>
+          <div class="weapon-cta">
+            EXPLORE RIFLES
+            <span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="exp-glock">
+    <div class="div-text1">
+      The all-round talent
+      The GLOCK 19 in 9 mm Luger is ideal for a versatile role thanks <br> to its reduced dimensions when compared to
+      the standard sized option. In addition <br> to its use as a conventional service pistol, it is ideal for use as a
+      backup weapon or for concealed carry purpose.
+    </div>
+    <div class="gun-vid">
+      <video src="Assets/How a Glock Works 1080p.mp4" autoplay loop muted class="gun-video"></video>
+    </div>
+  </section>
+  <section class="exp-glock">
+    <div class="gun-vid">
+      <video src="Assets/revolver.mp4" autoplay loop muted class="gun-video"></video>
+    </div>
+    <div class="div-text1">
+      The Colt Python is a legendary .357 Magnum revolver celebrated for <br> its superb accuracy, silky-smooth trigger
+      pull, robust construction, <br> and iconic polished finish that made it one of the most revered handguns <br> in
+      history.
+    </div>
+  </section>
+  <section class="exp-glock">
+    <div class="div-text1">
+      The AK-47 is a legendary 7.62×39mm assault rifle renowned for its <br> rugged reliability, simple design, and
+      ability to perform in the harshest <br> conditions, making it one of the most widely used firearms in the world.
+    </div>
+    <div class="gun-vid">
+      <video src="Assets/How an AK-47 Works 1080p.mp4" autoplay loop muted class="gun-video"></video>
+    </div>
+  </section>
+  <section id="support-section" class="support-box">
+    <h2>Customer Support</h2>
+
+    <form class="support-form">
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter your name" required>
+
+      <label>Your Email</label>
+      <input type="email" placeholder="Enter your email" required>
+
+      <label>Message</label>
+      <textarea placeholder="Write your issue..." required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <section class="end">
+
+
+    <div class="page">
+
+      <div class="logo2">RACKS &ROUNDS</div>
+
+      <div class="divider"></div>
+
+
+      <div class="social-row">
+        <div class="social-link">
+          <span class="num">I.</span> Instagram
+        </div>
+        <div class="social-link">
+          <span class="num">II.</span> Youtube
+        </div>
+        <div class="social-link">
+          <span class="num">III.</span> Twitter
+        </div>
+      </div>
+
+
+      <div class="middle">
+        <p>PHONE: +91 9888325355</p>
+        <p>EMAIL: avijit7280.bca25ai@chitkara.edu.in</p>
+        <p>FLAGSHIP: LH101, Martin Luther block; Chitkara University, PU147001</p>
+
+        <div class="buttons-row">
+          <button class="btn-outline">Contact Us</button>
+          <button class="btn-outline">Retail Locations</button>
+        </div>
+      </div>
+
+
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <span>RACKS &ROUNDS</span>
+        </div>
+        <div>Legal</div>
+        <div class="bottom-right">
+          <span>WEBSITE BY</span>
+          <span>AVIJIT</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+
+</html>
